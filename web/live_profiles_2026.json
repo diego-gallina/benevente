@@ -8,35 +8,35 @@
   "honesty": "A política é declarada e foi congelada antes desta execução, então aplicá-la a uma data passada não escolhe nada: orçamento, número de nomes, tetos e fatores já estavam assinados. A amostra confirmatória continua começando no primeiro pregão de 2027 — este livro é reconstrução, não validação prospectiva.",
   "profiles": {
     "ultraconservador": {
-      "through": "2026-12-08",
-      "portfolio_return": 0.1195982696,
+      "through": "2026-12-09",
+      "portfolio_return": 0.1201343114,
       "equity_weight": 0.04,
       "issuers": 12,
-      "record_sha256": "45425abd5c7f54f4ca3e3cec0ee6cd2d8dff007ead417067e11442cc536f0429",
+      "record_sha256": "af12e1763cbccad31b02407859a1fa3e355b0044ae4b58448e6971f89eb9cb8a",
       "reconstructed": true
     },
     "conservador": {
-      "through": "2026-12-08",
-      "portfolio_return": 0.0346795852,
+      "through": "2026-12-09",
+      "portfolio_return": 0.0349199883,
       "equity_weight": 0.35,
       "issuers": 12,
-      "record_sha256": "a15d895341d71773f403b378a1b7dfae49b9c253b0d8211f3c4e22ddf89fc2c9",
+      "record_sha256": "df3237ceca8d4efbff1fbef7afa773b21d4cf8be4c92aefc3a6b7164268ae791",
       "reconstructed": false
     },
     "equilibrado": {
-      "through": "2026-12-08",
-      "portfolio_return": -0.0219807602,
+      "through": "2026-12-09",
+      "portfolio_return": -0.0220552517,
       "equity_weight": 0.55,
       "issuers": 8,
-      "record_sha256": "8eb5496cf14f758a6ec2c3e97ce1630423f7a9705bafc6d7de29b4877524a31f",
+      "record_sha256": "bbcb380568242a105d0930adc77974c8adc5ed7eb2f5bd26bfc38f00d3d5502d",
       "reconstructed": false
     },
     "arrojado": {
-      "through": "2026-12-08",
-      "portfolio_return": -0.0859207075,
+      "through": "2026-12-09",
+      "portfolio_return": -0.085340241,
       "equity_weight": 0.75,
       "issuers": 5,
-      "record_sha256": "2cab733ac808405fb54ab8a31787de04cd8eb7b63c231c942dd1a8e5d0d6b09e",
+      "record_sha256": "988263c89d508e2fd67eaa5f61505407f45324e4377ceb79fa0ab741dfd83d0d",
       "reconstructed": false
     }
   }
