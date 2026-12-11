@@ -1703,6 +1703,112 @@
       "previous_record_sha256": "b34ac683d6e7c42e706128a57ad08d2657bd93fa1ddf9d67c72c329b6c28865b",
       "state": "queued_dry_run",
       "record_sha256": "6ffe7f1456eec7455a6ce83c2ff01b407e812a7b31c412fd1887745505af545a"
+    },
+    {
+      "key": "camada:ultraconservador:2026-12-10:1",
+      "template": "camada_mudou",
+      "category": "utilitaria",
+      "variables": {
+        "perfil": "Ultraconservador",
+        "de": "severo",
+        "para": "alerta",
+        "data": "10/12/2026",
+        "exposicao_antes": "0,8%",
+        "exposicao_depois": "1,8%",
+        "motivo": "queda de alerta"
+      },
+      "preview": "Benevente · Ultraconservador: a camada de proteção passou de severo para alerta em 10/12/2026. Exposição em ações vai de 0,8% para 1,8% no próximo pregão. Motivo observado: queda de alerta. Nenhuma ordem foi transmitida — a decisão é sua.",
+      "source": {
+        "file": "live_performance_ultraconservador.json",
+        "sha256": "b3b08ae9a075447d1d2925a056aed67833089358d54680f25b105412879d3a6f"
+      },
+      "previous_record_sha256": "6ffe7f1456eec7455a6ce83c2ff01b407e812a7b31c412fd1887745505af545a",
+      "state": "queued_dry_run",
+      "record_sha256": "98670c4756d68e7022729deddc574d4c4869274137468de40e996f6fe18cdeb3"
+    },
+    {
+      "key": "camada:conservador:2026-12-10:1",
+      "template": "camada_mudou",
+      "category": "utilitaria",
+      "variables": {
+        "perfil": "Conservador",
+        "de": "severo",
+        "para": "alerta",
+        "data": "10/12/2026",
+        "exposicao_antes": "7,0%",
+        "exposicao_depois": "15,4%",
+        "motivo": "queda de alerta"
+      },
+      "preview": "Benevente · Conservador: a camada de proteção passou de severo para alerta em 10/12/2026. Exposição em ações vai de 7,0% para 15,4% no próximo pregão. Motivo observado: queda de alerta. Nenhuma ordem foi transmitida — a decisão é sua.",
+      "source": {
+        "file": "live_performance_conservador.json",
+        "sha256": "b8eec9cbb20cbd8457e45e36d2f6d523aca27d57526e07c9a3190cbb9e59950e"
+      },
+      "previous_record_sha256": "98670c4756d68e7022729deddc574d4c4869274137468de40e996f6fe18cdeb3",
+      "state": "queued_dry_run",
+      "record_sha256": "07f4a007054d405d241bc39d5646c393e533b9661727a46d237087bd74e2f9a1"
+    },
+    {
+      "key": "camada:equilibrado:2026-12-10:1",
+      "template": "camada_mudou",
+      "category": "utilitaria",
+      "variables": {
+        "perfil": "Equilibrado",
+        "de": "severo",
+        "para": "alerta",
+        "data": "10/12/2026",
+        "exposicao_antes": "17,6%",
+        "exposicao_depois": "30,8%",
+        "motivo": "queda de alerta"
+      },
+      "preview": "Benevente · Equilibrado: a camada de proteção passou de severo para alerta em 10/12/2026. Exposição em ações vai de 17,6% para 30,8% no próximo pregão. Motivo observado: queda de alerta. Nenhuma ordem foi transmitida — a decisão é sua.",
+      "source": {
+        "file": "live_performance_equilibrado.json",
+        "sha256": "cf2a1c192d082d4ad64420cd85b4c6050c0b4dfbd5ad711837fd6738d87af8e4"
+      },
+      "previous_record_sha256": "07f4a007054d405d241bc39d5646c393e533b9661727a46d237087bd74e2f9a1",
+      "state": "queued_dry_run",
+      "record_sha256": "5f4619638883a65ead8d2a075cf935af297bac822a3f30e5ae7484607d685935"
+    },
+    {
+      "key": "camada:arrojado:2026-12-10:1",
+      "template": "camada_mudou",
+      "category": "utilitaria",
+      "variables": {
+        "perfil": "Arrojado",
+        "de": "severo",
+        "para": "alerta",
+        "data": "10/12/2026",
+        "exposicao_antes": "36,0%",
+        "exposicao_depois": "51,0%",
+        "motivo": "queda de alerta"
+      },
+      "preview": "Benevente · Arrojado: a camada de proteção passou de severo para alerta em 10/12/2026. Exposição em ações vai de 36,0% para 51,0% no próximo pregão. Motivo observado: queda de alerta. Nenhuma ordem foi transmitida — a decisão é sua.",
+      "source": {
+        "file": "live_performance_arrojado.json",
+        "sha256": "9119084d1de4c5e6dc4f50f71eb8486c58db9d778bcbc0deb44a28d7938a9d51"
+      },
+      "previous_record_sha256": "5f4619638883a65ead8d2a075cf935af297bac822a3f30e5ae7484607d685935",
+      "state": "queued_dry_run",
+      "record_sha256": "338259ae34c6406f15588dc31d369cbcb1763d905fc857c945d07db061a5de83"
+    },
+    {
+      "key": "radar:2026-12-10:116",
+      "template": "radar_revisao",
+      "category": "utilitaria",
+      "variables": {
+        "quantidade": "116",
+        "tickers": "ALPA4, AMBP3, B3SA3, BBAS3, BEEF3, BPAC11, BRKM5, BSLI3, BSLI4, CBEE3, CMIN3, COCE5, COGN3, CPLE3, CPLE6, CSNA3, DESK3, EMAE3, EMAE4, EQTL3, ESPA3, FASA3, FIQE3, FRAS3, INBR32, ISAE3, JBSS3, KEPL3, PCAR3, PETR3, PETR4, PLPL3, PSSA3, RAPT4, RDNI3, RDOR3, ROXO34, SANB11, SOMA3, TELB3, TELB4, TEND3, USDBRL",
+        "data": "10/12/2026"
+      },
+      "preview": "Benevente · radar: 116 item(ns) sobre ALPA4, AMBP3, B3SA3, BBAS3, BEEF3, BPAC11, BRKM5, BSLI3, BSLI4, CBEE3, CMIN3, COCE5, COGN3, CPLE3, CPLE6, CSNA3, DESK3, EMAE3, EMAE4, EQTL3, ESPA3, FASA3, FIQE3, FRAS3, INBR32, ISAE3, JBSS3, KEPL3, PCAR3, PETR3, PETR4, PLPL3, PSSA3, RAPT4, RDNI3, RDOR3, ROXO34, SANB11, SOMA3, TELB3, TELB4, TEND3, USDBRL marcado(s) para revisão humana em 10/12/2026. O radar não altera pesos e não participa do sinal de proteção.",
+      "source": {
+        "file": "event_radar.json",
+        "sha256": "ba7bfe770069b90ff0ec34fe7357d4ab5b34ca268ecf8a224e38627aea038805"
+      },
+      "previous_record_sha256": "338259ae34c6406f15588dc31d369cbcb1763d905fc857c945d07db061a5de83",
+      "state": "queued_dry_run",
+      "record_sha256": "84a6ab49f21132cc706bb48d3d8d73ff34754d04d410d6f5e575239852aea6b3"
     }
   ]
 }

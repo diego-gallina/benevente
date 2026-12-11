@@ -8,7 +8,7 @@
   "protocol_registered_at": "2026-09-02",
   "protocol_sha256": "763fd1c5487858ac580cd021b5c52abe35e4b04a0012b6a36516b19fba626b53",
   "benevente2_protocol_sha256": "d1f37a440f24421e0df32f304ee0683c6de04ed9417d0cb014a0bfc7309e80e4",
-  "through": "2026-12-09",
+  "through": "2026-12-10",
   "currency": "BRL",
   "initial_capital_brl": 100000.0,
   "price_basis": "fechamento_ajustado_fonte_publica_secundaria",
@@ -17,59 +17,59 @@
       "ticker": "VIVA3",
       "weight": 0.176,
       "start_adjusted_close": 32.25999832,
-      "last_adjusted_close": 14.73999977,
-      "total_return": -0.543087398077,
-      "portfolio_contribution": -0.095583382062,
-      "source_last_date": "2026-12-09"
+      "last_adjusted_close": 14.22999954,
+      "total_return": -0.558896457452,
+      "portfolio_contribution": -0.098365776511,
+      "source_last_date": "2026-12-10"
     },
     {
       "ticker": "CURY3",
       "weight": 0.166174385588229,
       "start_adjusted_close": 29.31863594,
-      "last_adjusted_close": 24.64999962,
-      "total_return": -0.159237842152,
-      "portfolio_contribution": -0.026461250582,
-      "source_last_date": "2026-12-09"
+      "last_adjusted_close": 24.28000069,
+      "total_return": -0.171857765284,
+      "portfolio_contribution": -0.028558358555,
+      "source_last_date": "2026-12-10"
     },
     {
       "ticker": "CMIN3",
       "weight": 0.11978639787599599,
       "start_adjusted_close": 5.07303143,
-      "last_adjusted_close": 4.86999989,
-      "total_return": -0.040021739053,
-      "portfolio_contribution": -0.004794059958,
-      "source_last_date": "2026-12-09"
+      "last_adjusted_close": 4.82000017,
+      "total_return": -0.049877722528,
+      "portfolio_contribution": -0.005974672716,
+      "source_last_date": "2026-12-10"
     },
     {
       "ticker": "BBSE3",
       "weight": 0.0651209233899438,
       "start_adjusted_close": 31.66158295,
-      "last_adjusted_close": 35.47999954,
-      "total_return": 0.120600937795,
-      "portfolio_contribution": 0.007853644431,
-      "source_last_date": "2026-12-09"
+      "last_adjusted_close": 35.15999985,
+      "total_return": 0.110494061731,
+      "portfolio_contribution": 0.007195475329,
+      "source_last_date": "2026-12-10"
     },
     {
       "ticker": "LEVE3",
       "weight": 0.02291829314583127,
       "start_adjusted_close": 30.787117,
-      "last_adjusted_close": 31.30999947,
-      "total_return": 0.016983807268,
-      "portfolio_contribution": 0.000389239874,
-      "source_last_date": "2026-12-09"
+      "last_adjusted_close": 31.34000015,
+      "total_return": 0.01795826313,
+      "portfolio_contribution": 0.000411572739,
+      "source_last_date": "2026-12-10"
     }
   ],
   "cdi_weight": 0.44999999999999996,
   "summary": {
-    "portfolio_return": -0.0595873338,
-    "benevente2_reconstructed_return": -0.0554946379,
-    "portfolio_value_brl": 94041.27,
-    "equity_sleeve_return": -0.215628742358,
-    "cdi_return": 0.1311299434,
-    "bova11_return": 0.0541433925,
-    "ibovespa_price_return": 0.0471723382,
-    "maximum_drawdown": -0.130707327268,
-    "benevente2_maximum_drawdown": -0.121521898182
+    "portfolio_return": -0.06602477,
+    "benevente2_reconstructed_return": -0.0613287128,
+    "portfolio_value_brl": 93397.52,
+    "equity_sleeve_return": -0.22780319948,
+    "cdi_return": 0.1317044217,
+    "bova11_return": 0.035460103,
+    "ibovespa_price_return": 0.0313132634,
+    "maximum_drawdown": -0.135365996535,
+    "benevente2_maximum_drawdown": -0.123921735514
   },
   "portfolio_definitions": {
     "benevente1": {
@@ -375,8 +375,8 @@
     },
     {
       "date": "2026-01-05",
-      "portfolio": 100.69258769,
-      "domestic": 55.66777874,
+      "portfolio": 100.69258661,
+      "domestic": 55.66777766,
       "global": 0.0,
       "cdi": 100.055131,
       "bova11": 100.73716552,
@@ -386,14 +386,14 @@
       "risk_state": 0,
       "stress_at_close": 0,
       "tradable_stress": 0,
-      "benevente2": 100.69258769,
+      "benevente2": 100.69258661,
       "benevente2_equity_weight": 0.55,
       "overlay_turnover": 0.0
     },
     {
       "date": "2026-01-06",
-      "portfolio": 100.3426189,
-      "domestic": 55.29298733,
+      "portfolio": 100.34261782,
+      "domestic": 55.29298625,
       "global": 0.0,
       "cdi": 100.11029239,
       "bova11": 101.80477652,
@@ -403,7 +403,7 @@
       "risk_state": 0,
       "stress_at_close": 0,
       "tradable_stress": 0,
-      "benevente2": 100.34261891,
+      "benevente2": 100.34261783,
       "benevente2_equity_weight": 0.55,
       "overlay_turnover": 0.0
     },
@@ -443,8 +443,8 @@
     },
     {
       "date": "2026-01-09",
-      "portfolio": 101.05883442,
-      "domestic": 55.93465282,
+      "portfolio": 101.0588355,
+      "domestic": 55.9346539,
       "global": 0.0,
       "cdi": 100.27595911,
       "bova11": 101.74123378,
@@ -454,7 +454,7 @@
       "risk_state": 0,
       "stress_at_close": 0,
       "tradable_stress": 0,
-      "benevente2": 101.05883442,
+      "benevente2": 101.0588355,
       "benevente2_equity_weight": 0.55,
       "overlay_turnover": 0.0
     },
@@ -477,8 +477,8 @@
     },
     {
       "date": "2026-01-13",
-      "portfolio": 99.46746826,
-      "domestic": 54.29351812,
+      "portfolio": 99.46746934,
+      "domestic": 54.2935192,
       "global": 0.0,
       "cdi": 100.38655587,
       "bova11": 101.08668449,
@@ -488,7 +488,7 @@
       "risk_state": 0,
       "stress_at_close": 0,
       "tradable_stress": 0,
-      "benevente2": 99.46746826,
+      "benevente2": 99.46746934,
       "benevente2_equity_weight": 0.55,
       "overlay_turnover": 0.0
     },
@@ -528,8 +528,8 @@
     },
     {
       "date": "2026-01-16",
-      "portfolio": 98.10724855,
-      "domestic": 52.85854266,
+      "portfolio": 98.10724963,
+      "domestic": 52.85854374,
       "global": 0.0,
       "cdi": 100.55267975,
       "bova11": 102.67539826,
@@ -539,7 +539,7 @@
       "risk_state": 0,
       "stress_at_close": 0,
       "tradable_stress": 0,
-      "benevente2": 98.10724855,
+      "benevente2": 98.10724963,
       "benevente2_equity_weight": 0.55,
       "overlay_turnover": 0.0
     },
@@ -562,8 +562,8 @@
     },
     {
       "date": "2026-01-20",
-      "portfolio": 98.44375133,
-      "domestic": 53.14513956,
+      "portfolio": 98.44375241,
+      "domestic": 53.14514064,
       "global": 0.0,
       "cdi": 100.66358171,
       "bova11": 103.53329788,
@@ -573,7 +573,7 @@
       "risk_state": 0,
       "stress_at_close": 0,
       "tradable_stress": 0,
-      "benevente2": 98.44375133,
+      "benevente2": 98.44375241,
       "benevente2_equity_weight": 0.55,
       "overlay_turnover": 0.0
     },
@@ -613,8 +613,8 @@
     },
     {
       "date": "2026-01-23",
-      "portfolio": 101.52823613,
-      "domestic": 56.15466232,
+      "portfolio": 101.52823505,
+      "domestic": 56.15466123,
       "global": 0.0,
       "cdi": 100.83016404,
       "bova11": 111.6548019,
@@ -624,7 +624,7 @@
       "risk_state": 0,
       "stress_at_close": 0,
       "tradable_stress": 0,
-      "benevente2": 101.52823614,
+      "benevente2": 101.52823505,
       "benevente2_equity_weight": 0.55,
       "overlay_turnover": 0.0
     },
@@ -715,8 +715,8 @@
     },
     {
       "date": "2026-02-02",
-      "portfolio": 103.3765224,
-      "domestic": 57.85265214,
+      "portfolio": 103.37652457,
+      "domestic": 57.8526543,
       "global": 0.0,
       "cdi": 101.16415614,
       "bova11": 113.87900118,
@@ -726,7 +726,7 @@
       "risk_state": 0,
       "stress_at_close": 0,
       "tradable_stress": 0,
-      "benevente2": 103.3765224,
+      "benevente2": 103.37652456,
       "benevente2_equity_weight": 0.55,
       "overlay_turnover": 0.0
     },
@@ -2307,7 +2307,7 @@
       "risk_state": 1,
       "stress_at_close": 1,
       "tradable_stress": 1,
-      "benevente2": 97.29286678,
+      "benevente2": 97.29286677,
       "benevente2_equity_weight": 0.5,
       "overlay_turnover": 0.0
     },
@@ -4333,6 +4333,23 @@
       "benevente2": 94.45053621,
       "benevente2_equity_weight": 0.5,
       "overlay_turnover": 0.0
+    },
+    {
+      "date": "2026-12-10",
+      "portfolio": 93.397523,
+      "domestic": 42.47082403,
+      "global": 0.0,
+      "cdi": 113.17044217,
+      "bova11": 103.5460103,
+      "ibovespa_price": 103.13132634,
+      "market_drawdown": -0.208072053513,
+      "market_volatility": 0.276457439052,
+      "risk_state": 1,
+      "stress_at_close": 1,
+      "tradable_stress": 1,
+      "benevente2": 93.86712872,
+      "benevente2_equity_weight": 0.5,
+      "overlay_turnover": 0.0
     }
   ],
   "sources": {
@@ -4340,14 +4357,14 @@
     "ibovespa": "Yahoo Finance Chart API (^BVSP), índice de preço",
     "cdi": "Banco Central do Brasil, SGS série 12",
     "raw_response_sha256": {
-      "BBSE3.SA": "3c21f8f51634b1c8fa28278cc9f305232cf3cbdd539ec7abf98349e8d66d139f",
-      "BCB_SGS_12": "e491221f4989960140b269a06ab7599b69c85dced51a83b357fece08e4d1262c",
-      "BOVA11.SA": "624750292e8ef9f309f0a78ce14f4faa10e313d77bca587beb0b17da7fe20500",
-      "CMIN3.SA": "cccb55a99c29e238041926191c0cd2957b8ec8c951b16d322eac3fd1dfd7888c",
-      "CURY3.SA": "9d4a36215f97d920c45501d9de0d6e05b334ac5a8859f13ca98011e0bf330464",
-      "LEVE3.SA": "fb53c7f3612d5c6ec31e9cf563645d176c11f8adc62dad86b6c4e5f87d2d0aa2",
-      "VIVA3.SA": "aa3134bcff86def39fb8ee3ad1deb3ecb0b016e134523a3ffba6781d3ed0e702",
-      "^BVSP": "959f7d8d826c040f51b6299c0a5d8f018e275c677b9a947d60418a9776842298"
+      "BBSE3.SA": "a2153ea0f779b7b21e97a64287333ab71f75973002c203b5f3b287b76b7c3bf2",
+      "BCB_SGS_12": "3e107acbd5eca101f782b44a3376aa66558b2822de8a22bc4fc3b55f384d9e66",
+      "BOVA11.SA": "5131b7ec0090422591a940aac643275f8db34ab28c37288e8dcd9261fc2c1b0c",
+      "CMIN3.SA": "a4c78d7cc462acbef29a536b18b2ba4a464cd33ea48e80928a3ab32bbb23da6e",
+      "CURY3.SA": "966d2c320a79f546aac1a84e7722d4e2c3ed447914f469c2a1fff13e34af4510",
+      "LEVE3.SA": "a48a33de79da1ab78d3c69d596cd5028c7df42555e0f88931889021daa0417b2",
+      "VIVA3.SA": "067aead89b4a1eb467bacb9d0353df19341825483c9579738c331bbfba2c648b",
+      "^BVSP": "40425fa93fd52ecd5eac837e5ff91b8db7407c6046c4eb67265bb5fa9979cff0"
     }
   },
   "data_quality": {
@@ -4358,8 +4375,8 @@
     "dropped_sessions_note": "Pregões em que algum papel não tinha preço na fonte e que por isso saíram da série inteira. Zero é o esperado; qualquer outro número é buraco no dado, não no mercado.",
     "interpretation": "Marcação a mercado do que a política vigente teria montado em 02/01/2026 com os dados daquele dia. As séries de 2026 foram reconstruídas em agosto de 2026 e publicadas a partir de 26/08/2026; não são validação prospectiva. A primeira amostra confirmatória começa no primeiro pregão de 2027."
   },
-  "content_sha256": "1c0b73c7c73a8340e28a61091436dbffd7b3c4693f7a1613e50e755811d4cf39",
-  "updated_at_utc": "2026-12-10T16:44:56+00:00",
-  "previous_record_sha256": "eb21ae073daa0057565fa62a64e33384100a15fd476c8a05bf7eaee9cdc71dcd",
-  "record_sha256": "48eaa0a0961ebebc4973eabbfb040c1229c96d6cd4ad76f77f0dd057a8bb5661"
+  "content_sha256": "16871461d0188459b8344790c98a437085e9e23a521c38b76f36341ace13c737",
+  "updated_at_utc": "2026-12-11T17:59:23+00:00",
+  "previous_record_sha256": "48eaa0a0961ebebc4973eabbfb040c1229c96d6cd4ad76f77f0dd057a8bb5661",
+  "record_sha256": "f78d5c7babadf611056b2c5386a28d62413e4d152a1f2fed7879d0271196bb37"
 }
