@@ -13,14 +13,14 @@
     <meta property="og:url" content="https://benevente.dgo.fi/versoes" />
     <meta property="og:locale" content="pt_BR" />
     <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
-    <link rel="stylesheet" href="./versions.css?v=5256a2e04e" />
+    <link rel="stylesheet" href="./versions.css?v=e94b61390c" />
     <link rel="stylesheet" href="./paper.css?v=53e5e97e39" />
     <link rel="stylesheet" href="./site-polish.css?v=39e348ecd6" />
     <link rel="stylesheet" href="./design-system.css?v=d5d9f20421" />
     <link rel="stylesheet" href="./ladder.css?v=2a8be89fde" />
     <link rel="stylesheet" href="./fontes.css?v=a1b29e2888">
     <link rel="stylesheet" href="./tokens.css?v=057ed757df">
-    <link rel="stylesheet" href="./benevente.css?v=07542f8a40">
+    <link rel="stylesheet" href="./benevente.css?v=38b91d843e">
     <script defer src="/_vercel/insights/script.js"></script>
   <script defer data-framework="vanilla" src="/_vercel/speed-insights/script.js"></script>
   </head>
@@ -39,11 +39,11 @@
 
         <section class="version-section" id="carteira-hoje"><header class="version-section-heading"><span class="version-label">A CARTEIRA DE HOJE</span><h2>O que cada perfil carrega neste momento</h2><p>A política, registrada em agosto de 2026, foi aplicada retroativamente à data de 02/01/2026 com os dados daquele dia, e desde o registro é marcada a mercado todo dia útil. São estes os ativos de hoje. O que vem depois nesta página é arquivo.</p></header><div id="carteira-2026-cards" aria-live="polite"></div><p class="version-note" id="carteira-2026-note"></p></section>
 
-        <section class="version-section" id="esperado-2026"><header class="version-section-heading"><span class="version-label">ESPERADO CONTRA REALIZADO</span><h2>O ano corrente, contra a faixa projetada em janeiro</h2><p>A faixa foi calculada no primeiro pregão de 2026, com dados anteriores a ele, e não se move. O que anda é o resultado, que o acompanhamento diário reescreve. A comparação é por pregão decorrido: em agosto o realizado é comparado com a faixa de agosto.</p></header><div id="forecast-2026" aria-live="polite"></div><p class="version-note" id="forecast-2026-note"></p></section>
+        <section class="version-section" id="esperado-2026"><header class="version-section-heading"><span class="version-label">ESPERADO CONTRA REALIZADO</span><h2>O ano corrente, contra a faixa projetada em janeiro</h2><p>A faixa foi calculada no primeiro pregão de 2026, com dados anteriores a ele, e não se move. O que anda é o resultado, que o acompanhamento diário reescreve. A comparação é por pregão decorrido: em agosto o realizado é comparado com a faixa de agosto.</p></header><div><div id="forecast-2026" aria-live="polite"></div><div class="forecast-calibration-wrap" data-forecast-calibration aria-live="polite"></div><p class="version-note" id="forecast-2026-note"></p></div></section>
 
         <section class="version-section" id="composicao"><header class="version-section-heading"><span class="version-label">COMPOSIÇÃO AUDITÁVEL</span><h2>O que cada perfil carregou, ano a ano</h2><p>Toda posição de toda decisão, com o que era conhecido em janeiro e, separado, o que aconteceu depois. Troque de perfil e de ano para conferir qualquer uma das onze decisões.</p></header><div><div class="version-callout mb-22"><h3>Por que 12, 8 e 5 emissores?</h3><p>O número de emissores é o dial de concentração da escada, e foi medido, não chutado: cinco nomes têm o maior retorno bruto da grade. Vinte têm o melhor retorno por unidade de risco e o pior ano mais brando, mas os nomes além do quinto são 0,93 correlacionados com os cinco primeiros, então a cesta larga compra proteção idiossincrática, não proteção de mercado. O conservador carrega 12 para diluir o risco de um nome. O arrojado carrega 5 porque aceita concentração em troca de retorno. Nenhum setor da CVM passa de três emissores. Os valores são declarados no registro da política e não mudam até 2027.</p></div><div data-alpha-composition>Carregando a composição auditável…</div><div class="version-callout mt-22"><h3>Por que o retorno seguinte fica numa coluna à parte</h3><p>Score, retorno de doze meses e volatilidade eram observáveis na data da decisão. O retorno do ano seguinte não era, e é o único número que a regra não podia ter usado. Exibi-lo na mesma faixa dos outros apagaria exatamente a fronteira que o método existe para defender, e é assim que uma carteira retrospectiva passa a parecer melhor do que foi.</p></div></div></section>
 
-        <section class="version-section" id="radar"><header class="version-section-heading"><span class="version-label">RADAR ATIVO</span><h2>Eventos antes da reação dos preços</h2><p>A cada 12 horas, o sistema consolida documentos oficiais e notícias, elimina repetições e prioriza o que exige revisão humana. O radar não altera pesos e não participa do sinal de proteção.</p></header><div><div data-event-radar></div></div></section>
+        <section class="version-section" id="radar"><header class="version-section-heading"><span class="version-label">RADAR ATIVO</span><h2>Eventos antes da reação dos preços</h2><p>A cada 12 horas, o sistema consolida documentos oficiais e notícias, elimina repetições e prioriza o que exige revisão humana. O radar não altera pesos e não participa do sinal de proteção.</p></header><div><div data-weekly-intelligence aria-live="polite"></div><div data-event-radar></div></div></section>
 
         <section class="version-section" id="arquivo"><header class="version-section-heading"><span class="version-label">ARQUIVO · POLÍTICA ANTERIOR</span><h2>A regra que os manuscritos documentam</h2><p>Tudo abaixo pertence à política anterior, a seleção aninhada de cinco nomes, sem perna global. Fica publicado porque história não se reescreve. Não descreve nenhum perfil vigente.</p></header><div>
           
@@ -58,7 +58,7 @@
     <footer class="version-footer"><div class="shell"><p>Os retornos exibidos são retrospectivos, incorporam custos modelados e dados parcialmente imputados, e não constituem recomendação, promessa de rentabilidade nem evidência de superioridade futura.</p><a href="./limitacoes.html">Ler as limitações</a> <a href="./metodo.html">Ver o método</a> <a href="mailto:diego@dgo.fi">diego@dgo.fi</a></div></footer>
     <script src="./versions.js?v=de6fd8d428"></script>
     <script src="./ladder.js?v=3acefbdddf"></script>
-    <script src="./event-radar.js?v=089154151a"></script>
+    <script src="./event-radar.js?v=aeaa19994a"></script>
     <script src="./forecast2026.js?v=5a35272337"></script>
     <script src="./carteira2026.js?v=87e556faf3"></script>
     <script src="./paper.js?v=a544313184"></script>

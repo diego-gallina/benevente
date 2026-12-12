@@ -1042,6 +1042,16 @@ body.version-page{background-color:var(--canvas);color:var(--fg)}
 .stress-timeline p{color:var(--fg-2)}
 .version-page .brand{color:var(--fg)}
 .version-page .brand-mark{background-color:var(--inverso);color:var(--sobre-inverso)}
+.fc-calib-card{border-color:var(--line)}
+.fc-calib-chip{border-color:var(--line)}
+.fc-calib-table th{border-color:var(--line)}
+.fc-calib-table td{border-color:var(--line)}
+.weekly-intel{border-color:var(--line)}
+.weekly-metric{border-color:var(--line)}
+.weekly-highlight{border-color:var(--line)}
+.radar-ranking{border-color:var(--line)}
+.radar-rank-item{border-color:var(--line)}
+.radar-profile-chip{border-color:var(--line)}
 @media(max-width:780px){
 .comparison-grid .return-chart{border-color:var(--line)}
 .research-signal>div,.research-signal>div:first-child{border-color:var(--line)}
