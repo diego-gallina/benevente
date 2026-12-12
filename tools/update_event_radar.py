@@ -10,6 +10,8 @@ import io
 import json
 import os
 import re
+import sys
+import unicodedata
 import urllib.parse
 import urllib.request
 import zipfile
@@ -18,6 +20,11 @@ from email.utils import parsedate_to_datetime
 from pathlib import Path
 from typing import Any, Iterable
 from xml.etree import ElementTree
+
+_TOOLS_DIR = Path(__file__).resolve().parent
+if str(_TOOLS_DIR) not in sys.path:
+    sys.path.insert(0, str(_TOOLS_DIR))
+import portfolio_impact  # noqa: E402
 
 
 BRT = timezone(timedelta(hours=-3))
@@ -102,6 +109,145 @@ def _parse_date(value: str | None) -> datetime | None:
 def _event_id(source: str, title: str, url: str, published_at: str) -> str:
     value = "|".join((source.lower(), title.lower(), url, published_at))
     return hashlib.sha256(value.encode("utf-8")).hexdigest()
+
+
+_STOPWORDS_PT = {
+    "para", "como", "pela", "pelo", "pelos", "pelas", "mais", "sobre", "apos",
+    "entre", "ainda", "pode", "podem", "serao", "nesta", "neste", "nessa", "nesse",
+    "com", "sem", "uma", "uns", "umas", "dos", "das", "que", "por", "nao", "sao",
+    "esta", "este", "esse", "essa", "isso", "isto", "ante", "contra", "mesmo",
+    "anos", "dias", "meses", "trimestre", "bilhoes", "milhoes", "acoes", "acao",
+}
+_TRACKING_PARAMS = {"oc", "fbclid", "gclid", "mc_cid", "mc_eid", "ref", "source"}
+
+
+def _strip_accents(value: str) -> str:
+    nfkd = unicodedata.normalize("NFKD", value or "")
+    return "".join(ch for ch in nfkd if not unicodedata.combining(ch))
+
+
+def _normalize_title(title: str) -> str:
+    cleaned = _strip_accents(title).lower()
+    cleaned = re.sub(r"\s+-\s+[a-z0-9 ._-]{2,40}$", "", cleaned)
+    cleaned = re.sub(r"[^a-z0-9]+", " ", cleaned)
+    return re.sub(r"\s+", " ", cleaned).strip()
+
+
+def _canonical_url(url: str) -> str:
+    raw = (url or "").strip()
+    if not raw:
+        return ""
+    parsed = urllib.parse.urlsplit(raw)
+    if parsed.netloc.lower() == "news.google.com" and "/rss/articles/" in parsed.path:
+        return ""
+    query = [
+        (k, v)
+        for k, v in urllib.parse.parse_qsl(parsed.query, keep_blank_values=False)
+        if not k.lower().startswith("utm_") and k.lower() not in _TRACKING_PARAMS
+    ]
+    return urllib.parse.urlunsplit((parsed.scheme.lower(), parsed.netloc.lower(), parsed.path.rstrip("/"), urllib.parse.urlencode(query), ""))
+
+
+def _story_key(event: dict[str, Any]) -> str:
+    if event.get("source") == "CVM":
+        parts = (
+            "cvm",
+            _normalize_title(str(event.get("company") or "")),
+            _normalize_title(str(event.get("category") or "")),
+            _normalize_title(str(event.get("summary") or event.get("title") or "")),
+        )
+        return hashlib.sha256("|".join(parts).encode("utf-8")).hexdigest()[:24]
+    norm = _normalize_title(str(event.get("title") or ""))
+    return hashlib.sha256(f"title|{norm}".encode("utf-8")).hexdigest()[:24]
+
+
+def _significant_tokens(title: str) -> set[str]:
+    tokens = _normalize_title(title).split()
+    return {
+        tok
+        for tok in tokens
+        if (len(tok) >= 4 or (len(tok) >= 2 and any(ch.isdigit() for ch in tok)))
+        and tok not in _STOPWORDS_PT
+    }
+
+
+def _jaccard_similarity(left: set[str], right: set[str]) -> float:
+    if not left or not right:
+        return 0.0
+    union = left | right
+    return len(left & right) / len(union)
+
+
+def _within_window(ev_a: dict[str, Any], ev_b: dict[str, Any], window_hours: int = 72) -> bool:
+    dt_a = _parse_date(ev_a.get("published_at"))
+    dt_b = _parse_date(ev_b.get("published_at"))
+    if dt_a is None or dt_b is None:
+        return True
+    diff = abs((dt_a.astimezone(timezone.utc) - dt_b.astimezone(timezone.utc)).total_seconds())
+    return diff <= window_hours * 3600
+
+
+def _are_near_duplicates(ev_a: dict[str, Any], ev_b: dict[str, Any], window_hours: int = 72) -> bool:
+    if ev_a.get("id") == ev_b.get("id"):
+        return True
+    key_a = ev_a.get("story_key") or _story_key(ev_a)
+    key_b = ev_b.get("story_key") or _story_key(ev_b)
+    if key_a == key_b:
+        return True
+    url_a = _canonical_url(str(ev_a.get("url") or ""))
+    url_b = _canonical_url(str(ev_b.get("url") or ""))
+    if url_a and url_a == url_b:
+        return True
+    if not _within_window(ev_a, ev_b, window_hours=window_hours):
+        return False
+    tok_a = _significant_tokens(str(ev_a.get("title") or ""))
+    tok_b = _significant_tokens(str(ev_b.get("title") or ""))
+    shared = tok_a & tok_b
+    sim = _jaccard_similarity(tok_a, tok_b)
+    if len(shared) >= 4 and sim >= 0.58:
+        return True
+    if len(shared) >= 3 and sim >= 0.68:
+        return True
+    tickers_a = {t for t in (ev_a.get("classification", {}).get("impacted_tickers") or [])}
+    tickers_b = {t for t in (ev_b.get("classification", {}).get("impacted_tickers") or [])}
+    return bool(tickers_a and tickers_a == tickers_b and len(shared) >= 2 and sim >= 0.55)
+
+
+def _merge_duplicate_source(canonical_event: dict[str, Any], dup_event: dict[str, Any]) -> None:
+    merged = list(canonical_event.get("merged_sources") or [])
+    entry = {
+        "source": dup_event.get("source", ""),
+        "title": dup_event.get("title", ""),
+        "url": dup_event.get("url", ""),
+        "published_at": dup_event.get("published_at", ""),
+    }
+    if all(item.get("url") != entry["url"] and item.get("title") != entry["title"] for item in merged) and len(merged) < 10:
+        merged.append(entry)
+    if merged:
+        canonical_event["merged_sources"] = merged
+
+
+def _deduplicate_batch(events: list[dict[str, Any]]) -> tuple[list[dict[str, Any]], int]:
+    ordered = sorted(
+        events,
+        key=lambda item: (
+            item.get("source_tier") == "primaria_oficial",
+            -(len(item.get("title") or "")),
+            item.get("published_at") or "",
+        ),
+        reverse=True,
+    )
+    kept: list[dict[str, Any]] = []
+    merged_count = 0
+    for item in ordered:
+        item.setdefault("story_key", _story_key(item))
+        match = next((existing for existing in kept if _are_near_duplicates(existing, item)), None)
+        if match is not None:
+            _merge_duplicate_source(match, item)
+            merged_count += 1
+        else:
+            kept.append(item)
+    return kept, merged_count
 
 
 def fetch_google_news(query: str, cutoff: datetime, limit: int = MAX_ITEMS_PER_NEWS_QUERY) -> list[dict[str, Any]]:
@@ -368,11 +514,30 @@ def build_radar(
     previous: dict[str, Any], now: datetime, collected: list[dict[str, Any]],
     source_status: list[dict[str, Any]], api_key: str = "", model: str = "gemini-3.5-flash",
     portfolio_tickers: Iterable[str] = ("VIVA3", "CURY3", "CMIN3", "BBSE3", "LEVE3"),
+    profile_weights: dict[str, dict[str, float]] | None = None,
 ) -> dict[str, Any]:
-    old_events = {item["id"]: item for item in previous.get("events", [])}
-    unique = {item["id"]: item for item in collected}
+    old_events: dict[str, dict[str, Any]] = {}
+    for item in previous.get("events", []):
+        copied = dict(item)
+        copied.setdefault("story_key", _story_key(copied))
+        old_events[copied["id"]] = copied
+
+    deduped_collected, batch_merged = _deduplicate_batch([dict(item) for item in collected])
     portfolio_tickers = tuple(dict.fromkeys(portfolio_tickers))
-    new_events = [item for key, item in unique.items() if key not in old_events]
+    new_events: list[dict[str, Any]] = []
+    cross_merged = 0
+    existing_values = list(old_events.values())
+    for item in deduped_collected:
+        if item["id"] in old_events:
+            continue
+        dup_existing = next((old for old in existing_values if _are_near_duplicates(old, item)), None)
+        if dup_existing is not None:
+            _merge_duplicate_source(dup_existing, item)
+            cross_merged += 1
+        else:
+            new_events.append(item)
+    duplicates_merged = batch_merged + cross_merged
+
     new_events.sort(key=lambda item: (
         item.get("source_tier") == "primaria_oficial",
         any(ticker.lower() in f"{item.get('title', '')} {item.get('summary', '')}".lower() for ticker in portfolio_tickers),
@@ -405,13 +570,29 @@ def build_radar(
             event["classification"] = classifications[event["id"]]
             event["state"] = _state(event["classification"]["materiality"])
     ordered_events = sorted(old_events.values(), key=lambda item: item.get("published_at", ""), reverse=True)[:300]
+    impact_ranking = portfolio_impact.rank_portfolio_impact(
+        ordered_events,
+        profile_weights or {},
+        portfolio_tickers=portfolio_tickers,
+        limit=15,
+    )
     latest = sorted(new_events, key=lambda item: (item["classification"]["materiality"], item["published_at"]), reverse=True)
+    prior_alerted_keys = list(previous.get("alerted_story_keys", []))
+    alerted_set = set(prior_alerted_keys)
+    new_critical_items: list[dict[str, Any]] = []
+    for item in latest:
+        if item["state"] == "critico" and item["story_key"] not in alerted_set:
+            new_critical_items.append(item)
+            alerted_set.add(item["story_key"])
+            prior_alerted_keys.append(item["story_key"])
+
     top_score = max((item["classification"]["materiality"] for item in latest), default=0)
     sources_ok = sum(1 for item in source_status if item.get("status") == "ok")
     # "normal" só quando alguém de fato olhou: sem nenhuma fonte respondendo, o estado é "sem_coleta".
     collection = "completa" if source_status and sources_ok == len(source_status) else "parcial" if sources_ok else "sem_coleta"
     consolidation = {
         "run_at": _iso(now), "window_hours": 12, "new_items": len(new_events),
+        "duplicates_merged": duplicates_merged,
         "items_by_state": {state: sum(item["state"] == state for item in new_events) for state in ("critico", "alerta", "atencao", "normal")},
         "source_status": source_status, "sources_ok": f"{sources_ok}/{len(source_status)}", "collection": collection,
         "classifier_status": classifier_status,
@@ -424,6 +605,9 @@ def build_radar(
         "portfolio_tickers": list(portfolio_tickers),
         "policy": "O radar informa e prioriza revisão humana; não altera pesos nem transmite ordens.",
         "latest_items": latest[:30] if latest else (previous.get("latest_items", [])[:30] or ordered_events[:30]),
+        "new_critical_items": new_critical_items,
+        "alerted_story_keys": prior_alerted_keys[-500:],
+        "portfolio_impact_ranking": impact_ranking,
         "events": ordered_events, "consolidations": consolidations,
     }
     canonical = json.dumps(document, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
@@ -498,13 +682,16 @@ def update(output: Path, now: datetime | None = None) -> dict[str, Any]:
         portfolio_tickers=portfolio_tickers,
         previous_source_status=previous_runs[0].get("source_status", []) if previous_runs else [],
     )
+    profile_weights = portfolio_impact.load_profile_weights(output.parent)
     result = build_radar(
         previous, now, events, status, api_key=os.getenv("GEMINI_API_KEY", "").strip(),
         model=os.getenv("GEMINI_MODEL", "gemini-3.5-flash").strip(),
         portfolio_tickers=portfolio_tickers,
+        profile_weights=profile_weights,
     )
     output.parent.mkdir(parents=True, exist_ok=True)
-    output.write_text(json.dumps(result, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
+    with output.open("w", encoding="utf-8", newline="\n") as handle:
+        handle.write(json.dumps(result, ensure_ascii=False, separators=(",", ":")) + "\n")
     return result
 
 

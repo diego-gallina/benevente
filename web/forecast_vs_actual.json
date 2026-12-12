@@ -1,0 +1,155 @@
+{
+  "schema_version": "1.0.0",
+  "generated_at": "2026-12-12T12:15:31-03:00",
+  "as_of": "2026-12-10",
+  "methodology_note": "Compara retorno realizado em live_performance_*.json contra faixas p10/p50/p90 de forecast_2026.json. Perfis marcados em late_band_profiles ficam separados da contagem de cobertura ex-ante.",
+  "coverage_summary": {
+    "evaluated_profiles": 4,
+    "main_profiles_evaluated": 3,
+    "main_profiles_within_band": 0,
+    "all_profiles_within_band": 1,
+    "late_band_profiles": [
+      "ultraconservador"
+    ]
+  },
+  "latest_by_profile": {
+    "arrojado": {
+      "through": "2026-12-10",
+      "sessions": 235,
+      "actual_return": -0.094771,
+      "predicted_p10": -0.029832,
+      "predicted_p50": 0.19644,
+      "predicted_p90": 0.455621,
+      "error_vs_p50_bps": -2912.1,
+      "excess_vs_cdi_bps": -2264.8,
+      "maximum_drawdown": -0.150424,
+      "within_band": false,
+      "band_position": "abaixo_p10",
+      "band_declared_before_year": false,
+      "in_late_band_group": false
+    },
+    "equilibrado": {
+      "through": "2026-12-10",
+      "sessions": 235,
+      "actual_return": -0.028092,
+      "predicted_p10": 0.011915,
+      "predicted_p50": 0.150233,
+      "predicted_p90": 0.300032,
+      "error_vs_p50_bps": -1783.2,
+      "excess_vs_cdi_bps": -1598.0,
+      "maximum_drawdown": -0.101336,
+      "within_band": false,
+      "band_position": "abaixo_p10",
+      "band_declared_before_year": false,
+      "in_late_band_group": false
+    },
+    "conservador": {
+      "through": "2026-12-10",
+      "sessions": 235,
+      "actual_return": 0.030855,
+      "predicted_p10": 0.043557,
+      "predicted_p50": 0.11931,
+      "predicted_p90": 0.197693,
+      "error_vs_p50_bps": -884.5,
+      "excess_vs_cdi_bps": -1008.5,
+      "maximum_drawdown": -0.06812,
+      "within_band": false,
+      "band_position": "abaixo_p10",
+      "band_declared_before_year": false,
+      "in_late_band_group": false
+    },
+    "ultraconservador": {
+      "through": "2026-12-10",
+      "sessions": 235,
+      "actual_return": 0.120179,
+      "predicted_p10": 0.047569,
+      "predicted_p50": 0.100283,
+      "predicted_p90": 0.136077,
+      "error_vs_p50_bps": 199.0,
+      "excess_vs_cdi_bps": -115.3,
+      "maximum_drawdown": -0.00496,
+      "within_band": true,
+      "band_position": "dentro_da_faixa",
+      "band_declared_before_year": false,
+      "in_late_band_group": true
+    }
+  },
+  "snapshots": [
+    {
+      "as_of": "2026-12-10",
+      "recorded_at": "2026-12-12T12:15:31-03:00",
+      "coverage": {
+        "evaluated_profiles": 4,
+        "main_profiles_evaluated": 3,
+        "main_profiles_within_band": 0,
+        "all_profiles_within_band": 1,
+        "late_band_profiles": [
+          "ultraconservador"
+        ]
+      },
+      "profiles": {
+        "arrojado": {
+          "through": "2026-12-10",
+          "sessions": 235,
+          "actual_return": -0.094771,
+          "predicted_p10": -0.029832,
+          "predicted_p50": 0.19644,
+          "predicted_p90": 0.455621,
+          "error_vs_p50_bps": -2912.1,
+          "excess_vs_cdi_bps": -2264.8,
+          "maximum_drawdown": -0.150424,
+          "within_band": false,
+          "band_position": "abaixo_p10",
+          "band_declared_before_year": false,
+          "in_late_band_group": false
+        },
+        "equilibrado": {
+          "through": "2026-12-10",
+          "sessions": 235,
+          "actual_return": -0.028092,
+          "predicted_p10": 0.011915,
+          "predicted_p50": 0.150233,
+          "predicted_p90": 0.300032,
+          "error_vs_p50_bps": -1783.2,
+          "excess_vs_cdi_bps": -1598.0,
+          "maximum_drawdown": -0.101336,
+          "within_band": false,
+          "band_position": "abaixo_p10",
+          "band_declared_before_year": false,
+          "in_late_band_group": false
+        },
+        "conservador": {
+          "through": "2026-12-10",
+          "sessions": 235,
+          "actual_return": 0.030855,
+          "predicted_p10": 0.043557,
+          "predicted_p50": 0.11931,
+          "predicted_p90": 0.197693,
+          "error_vs_p50_bps": -884.5,
+          "excess_vs_cdi_bps": -1008.5,
+          "maximum_drawdown": -0.06812,
+          "within_band": false,
+          "band_position": "abaixo_p10",
+          "band_declared_before_year": false,
+          "in_late_band_group": false
+        },
+        "ultraconservador": {
+          "through": "2026-12-10",
+          "sessions": 235,
+          "actual_return": 0.120179,
+          "predicted_p10": 0.047569,
+          "predicted_p50": 0.100283,
+          "predicted_p90": 0.136077,
+          "error_vs_p50_bps": 199.0,
+          "excess_vs_cdi_bps": -115.3,
+          "maximum_drawdown": -0.00496,
+          "within_band": true,
+          "band_position": "dentro_da_faixa",
+          "band_declared_before_year": false,
+          "in_late_band_group": true
+        }
+      }
+    }
+  ],
+  "record_sha256": "c15b61e3784e0012233983a349886511ba7475eb6713d41e10e89f4f09ab4dd6"
+}

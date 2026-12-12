@@ -63,28 +63,57 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         shell: bash
         run: |
+          gh issue list --state open --limit 100 --json number,title,body > open-issues.json
           python - <<'PY'
           import json
+          import re
+          import unicodedata
           from pathlib import Path
 
+          def norm(text: str) -> str:
+              nfkd = unicodedata.normalize("NFKD", text or "")
+              ascii_txt = "".join(ch for ch in nfkd if not unicodedata.combining(ch)).lower()
+              return re.sub(r"\s+", " ", re.sub(r"[^a-z0-9]+", " ", ascii_txt)).strip()
+
           radar = json.loads(Path("web/event_radar.json").read_text(encoding="utf-8"))
-          run = radar["consolidations"][0]
-          critical = [item for item in radar["latest_items"] if item["state"] == "critico"]
-          if not run["items_by_state"]["critico"] or not critical:
+          critical = radar.get("new_critical_items") or []
+          if not critical:
               raise SystemExit(0)
+
+          open_issues = json.loads(Path("open-issues.json").read_text(encoding="utf-8"))
+          open_bodies = "\n".join(str(issue.get("body") or "") for issue in open_issues)
+          open_norm = norm(open_bodies)
+
+          unique_critical = []
+          for item in critical:
+              story_key = str(item.get("story_key") or "")
+              if story_key and story_key in open_bodies:
+                  continue
+              if norm(str(item.get("title") or "")) in open_norm:
+                  continue
+              unique_critical.append(item)
+
+          if not unique_critical:
+              raise SystemExit(0)
+
           lines = [
               "O radar encontrou evento(s) com materialidade crítica. Este aviso exige revisão humana e não altera a carteira.",
               "",
           ]
-          for item in critical:
+          for item in unique_critical:
               score = item["classification"]["materiality"]
-              lines.extend([f"- [{item['title']}]({item['url']}) — {score}/100", f"  - Fonte: {item['source']}"])
+              story_key = item.get("story_key", "")
+              lines.extend([
+                  f"- [{item['title']}]({item['url']}) — {score}/100",
+                  f"  - Fonte: {item['source']} · Story-Key: `{story_key}`",
+              ])
           lines.extend(["", f"Registro: `{radar['record_sha256']}`"])
           Path("radar-alert.md").write_text("\n".join(lines), encoding="utf-8")
           PY
           if [ -s radar-alert.md ]; then
             gh issue create --title "Radar Benevente: revisão de evento crítico" --body-file radar-alert.md --assignee @me
           fi
+          rm -f open-issues.json radar-alert.md
 
       - name: Publicar registro consolidado
         shell: bash
