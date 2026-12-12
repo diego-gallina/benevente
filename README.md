@@ -139,7 +139,7 @@ python build_release_manifest.py --verify
 python build_global_etf_panel.py
 python profile_ladder_v2.py --run
 
-# 5. Placar honesto e verificação estatística
+# 6. Placar honesto e verificação estatística
 python build_audit_evidence.py --results artifacts/v2_mvo_moderado/annual_results.csv --output artifacts/audit_evidence
 python audit_signal_grid_inference.py
 python preregistration.py
