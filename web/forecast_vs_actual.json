@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "generated_at": "2026-12-12T12:15:31-03:00",
+  "generated_at": "2026-12-15T04:49:29-03:00",
   "as_of": "2026-12-10",
   "methodology_note": "Compara retorno realizado em live_performance_*.json contra faixas p10/p50/p90 de forecast_2026.json. Perfis marcados em late_band_profiles ficam separados da contagem de cobertura ex-ante.",
   "coverage_summary": {
@@ -77,7 +77,7 @@
   "snapshots": [
     {
       "as_of": "2026-12-10",
-      "recorded_at": "2026-12-12T12:15:31-03:00",
+      "recorded_at": "2026-12-15T04:49:29-03:00",
       "coverage": {
         "evaluated_profiles": 4,
         "main_profiles_evaluated": 3,
@@ -151,5 +151,5 @@
       }
     }
   ],
-  "record_sha256": "c15b61e3784e0012233983a349886511ba7475eb6713d41e10e89f4f09ab4dd6"
+  "record_sha256": "66d96fbf4574b0fffcd230dffd4964ea3b90ec2583152e41d94aa6865dbd8b12"
 }

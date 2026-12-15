@@ -1,11 +1,11 @@
 {
   "schema_version": "1.0.0",
-  "week": "2026-W50",
-  "generated_at": "2026-12-12T12:17:43-03:00",
-  "radar_state": "alerta",
+  "week": "2026-W51",
+  "generated_at": "2026-12-15T04:49:29-03:00",
+  "radar_state": "atencao",
   "latest_run": {
-    "run_at": "2026-12-11T16:21:23-03:00",
-    "new_items": 18,
+    "run_at": "2026-12-14T15:58:36-03:00",
+    "new_items": 7,
     "duplicates_merged": 0,
     "sources_ok": "5/5",
     "collection": "completa"
@@ -262,5 +262,5 @@
     }
   },
   "policy": "Relatório informativo para revisão humana; não altera pesos nem transmite ordens.",
-  "record_sha256": "78c60537d35c2b55092b7f1290529972f8e1762d444c0814412583e11bbeec6a"
+  "record_sha256": "7380ef3bbfaffb77355e5ec3fbd84f62723123b354487c171daa6bd5f21bd828"
 }
