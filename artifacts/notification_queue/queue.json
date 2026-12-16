@@ -1915,6 +1915,24 @@
       "previous_record_sha256": "88846a6544afe246c52d031de45c464d88bdf37166981fdbceee70f31538ae49",
       "state": "queued_dry_run",
       "record_sha256": "6409ca63f7b34e67069b1987a99f7f40d577bfd1ebd71b35aa339a42565bd97f"
+    },
+    {
+      "key": "radar:2026-12-15:121",
+      "template": "radar_revisao",
+      "category": "utilitaria",
+      "variables": {
+        "quantidade": "121",
+        "tickers": "AMBP3, B3SA3, BBAS3, BEEF3, BPAC11, BRKM5, BSLI3, BSLI4, CBEE3, CMIN3, COCE5, COGN3, CPLE3, CPLE6, CSNA3, EMAE3, EMAE4, EQTL3, ESPA3, FASA3, FIQE3, INBR32, ISAE3, JBSS3, KEPL3, MGEL4, PCAR3, PETR3, PETR4, PLPL3, PSSA3, RDOR3, ROXO34, SOMA3, TEND3, USDBRL",
+        "data": "15/12/2026"
+      },
+      "preview": "Benevente · radar: 121 item(ns) sobre AMBP3, B3SA3, BBAS3, BEEF3, BPAC11, BRKM5, BSLI3, BSLI4, CBEE3, CMIN3, COCE5, COGN3, CPLE3, CPLE6, CSNA3, EMAE3, EMAE4, EQTL3, ESPA3, FASA3, FIQE3, INBR32, ISAE3, JBSS3, KEPL3, MGEL4, PCAR3, PETR3, PETR4, PLPL3, PSSA3, RDOR3, ROXO34, SOMA3, TEND3, USDBRL marcado(s) para revisão humana em 15/12/2026. O radar não altera pesos e não participa do sinal de proteção.",
+      "source": {
+        "file": "event_radar.json",
+        "sha256": "ee6398e0f3bff321a2f9dd4e4eab052a663d161548fb329b04e0cc869ab36f45"
+      },
+      "previous_record_sha256": "6409ca63f7b34e67069b1987a99f7f40d577bfd1ebd71b35aa339a42565bd97f",
+      "state": "queued_dry_run",
+      "record_sha256": "a0baddee3f49b7cbb28374572e1bc78a443afc1d552b08fee6b9852ed73e6817"
     }
   ]
 }
