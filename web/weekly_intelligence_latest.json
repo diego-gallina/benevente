@@ -1,11 +1,11 @@
 {
   "schema_version": "1.0.0",
-  "week": "2026-W51",
-  "generated_at": "2026-12-15T04:49:29-03:00",
+  "week": "2026-W52",
+  "generated_at": "2026-12-21T16:52:48-03:00",
   "radar_state": "atencao",
   "latest_run": {
-    "run_at": "2026-12-14T15:58:36-03:00",
-    "new_items": 7,
+    "run_at": "2026-12-21T07:23:41-03:00",
+    "new_items": 1,
     "duplicates_merged": 0,
     "sources_ok": "5/5",
     "collection": "completa"
@@ -188,7 +188,7 @@
     }
   ],
   "forecast_vs_actual": {
-    "as_of": "2026-12-10",
+    "as_of": "2026-12-17",
     "coverage_summary": {
       "evaluated_profiles": 4,
       "main_profiles_evaluated": 3,
@@ -200,14 +200,14 @@
     },
     "profiles": {
       "arrojado": {
-        "through": "2026-12-10",
-        "sessions": 235,
-        "actual_return": -0.094771,
-        "predicted_p10": -0.029832,
-        "predicted_p50": 0.19644,
-        "predicted_p90": 0.455621,
-        "error_vs_p50_bps": -2912.1,
-        "excess_vs_cdi_bps": -2264.8,
+        "through": "2026-12-17",
+        "sessions": 240,
+        "actual_return": -0.071083,
+        "predicted_p10": -0.028191,
+        "predicted_p50": 0.201248,
+        "predicted_p90": 0.46449,
+        "error_vs_p50_bps": -2723.3,
+        "excess_vs_cdi_bps": -2056.6,
         "maximum_drawdown": -0.150424,
         "within_band": false,
         "band_position": "abaixo_p10",
@@ -215,14 +215,14 @@
         "in_late_band_group": false
       },
       "equilibrado": {
-        "through": "2026-12-10",
-        "sessions": 235,
-        "actual_return": -0.028092,
-        "predicted_p10": 0.011915,
-        "predicted_p50": 0.150233,
-        "predicted_p90": 0.300032,
-        "error_vs_p50_bps": -1783.2,
-        "excess_vs_cdi_bps": -1598.0,
+        "through": "2026-12-17",
+        "sessions": 240,
+        "actual_return": -0.009893,
+        "predicted_p10": 0.01378,
+        "predicted_p50": 0.153876,
+        "predicted_p90": 0.306784,
+        "error_vs_p50_bps": -1637.7,
+        "excess_vs_cdi_bps": -1444.7,
         "maximum_drawdown": -0.101336,
         "within_band": false,
         "band_position": "abaixo_p10",
@@ -230,14 +230,14 @@
         "in_late_band_group": false
       },
       "conservador": {
-        "through": "2026-12-10",
-        "sessions": 235,
-        "actual_return": 0.030855,
-        "predicted_p10": 0.043557,
-        "predicted_p50": 0.11931,
-        "predicted_p90": 0.197693,
-        "error_vs_p50_bps": -884.5,
-        "excess_vs_cdi_bps": -1008.5,
+        "through": "2026-12-17",
+        "sessions": 240,
+        "actual_return": 0.041665,
+        "predicted_p10": 0.045075,
+        "predicted_p50": 0.122078,
+        "predicted_p90": 0.20186,
+        "error_vs_p50_bps": -804.1,
+        "excess_vs_cdi_bps": -929.2,
         "maximum_drawdown": -0.06812,
         "within_band": false,
         "band_position": "abaixo_p10",
@@ -245,14 +245,14 @@
         "in_late_band_group": false
       },
       "ultraconservador": {
-        "through": "2026-12-10",
-        "sessions": 235,
-        "actual_return": 0.120179,
-        "predicted_p10": 0.047569,
-        "predicted_p50": 0.100283,
-        "predicted_p90": 0.136077,
-        "error_vs_p50_bps": 199.0,
-        "excess_vs_cdi_bps": -115.3,
+        "through": "2026-12-17",
+        "sessions": 240,
+        "actual_return": 0.123962,
+        "predicted_p10": 0.048721,
+        "predicted_p50": 0.102543,
+        "predicted_p90": 0.139112,
+        "error_vs_p50_bps": 214.2,
+        "excess_vs_cdi_bps": -106.2,
         "maximum_drawdown": -0.00496,
         "within_band": true,
         "band_position": "dentro_da_faixa",
@@ -262,5 +262,5 @@
     }
   },
   "policy": "Relatório informativo para revisão humana; não altera pesos nem transmite ordens.",
-  "record_sha256": "7380ef3bbfaffb77355e5ec3fbd84f62723123b354487c171daa6bd5f21bd828"
+  "record_sha256": "5694de0e4dc60b57dd9a6513a62e74c6904e80d4bbe0af26fdf03736861883fb"
 }
