@@ -1,12 +1,12 @@
 {
   "schema_version": "1.0.0",
-  "week": "2026-W52",
-  "generated_at": "2026-12-21T16:52:48-03:00",
-  "radar_state": "atencao",
+  "week": "2026-W53",
+  "generated_at": "2026-12-28T17:56:59-03:00",
+  "radar_state": "normal",
   "latest_run": {
-    "run_at": "2026-12-21T07:23:41-03:00",
+    "run_at": "2026-12-28T08:13:17-03:00",
     "new_items": 1,
-    "duplicates_merged": 0,
+    "duplicates_merged": 1,
     "sources_ok": "5/5",
     "collection": "completa"
   },
@@ -103,6 +103,79 @@
       "macro_channel": "nenhum"
     },
     {
+      "id": "c75340c683c9a407df52bfdf781957c79f2751ffd40700f646ade4fef92a508c",
+      "story_key": "dd2dd8ab6eb26c47b6c16285",
+      "title": "EMAE sai da B3: CVM aprova cancelamento de registro e empresa vira companhia fechada",
+      "source": "melhorinvestimento.net",
+      "published_at": "2026-12-21T15:24:02-03:00",
+      "state": "alerta",
+      "materiality": 75,
+      "impact_direction": "misto",
+      "impacted_tickers": [
+        "EMAE4",
+        "EMAE3"
+      ],
+      "impact_score": 61.07,
+      "priority_band": "alta_carteira",
+      "max_profile_weight": 0.0,
+      "macro_channel": "mercado_b3"
+    },
+    {
+      "id": "f2a51e17566fcc0c6ce451ff714b8005aa55d58b5c87b3b672d346f05a3af3d2",
+      "story_key": "2d709805028da7fbaafdf7ee",
+      "title": "CVM oficializa saída da EMAE da B3 após incorporação pela Sabesp",
+      "source": "Gazeta Mercantil",
+      "published_at": "2026-12-21T14:16:19-03:00",
+      "state": "alerta",
+      "materiality": 75,
+      "impact_direction": "misto",
+      "impacted_tickers": [
+        "EMAE4",
+        "EMAE3",
+        "SBSP3"
+      ],
+      "impact_score": 61.07,
+      "priority_band": "alta_carteira",
+      "max_profile_weight": 0.0,
+      "macro_channel": "mercado_b3"
+    },
+    {
+      "id": "881e0186282cbd902ee547bffc711d6f60945b3528e9322d8fd678fb513fe1ef",
+      "story_key": "5d551e29a759cf4e23e95a64",
+      "title": "EMAE deixa a Bolsa após CVM deferir o cancelamento de registro e passa a ser companhia fechada",
+      "source": "Times Brasil | CNBC",
+      "published_at": "2026-12-21T11:20:00-03:00",
+      "state": "alerta",
+      "materiality": 75,
+      "impact_direction": "misto",
+      "impacted_tickers": [
+        "EMAE4",
+        "EMAE3"
+      ],
+      "impact_score": 61.07,
+      "priority_band": "alta_carteira",
+      "max_profile_weight": 0.0,
+      "macro_channel": "mercado_b3"
+    },
+    {
+      "id": "1db2731c5e47e0e0cb34fac4f1c8067596c5ba90e92ba58b15752132bec3de14",
+      "story_key": "d5f641e1af0883fd3494957b",
+      "title": "EMAE deixa a B3 após CVM cancelar registro de companhia aberta",
+      "source": "Monitor do Mercado",
+      "published_at": "2026-12-21T10:59:16-03:00",
+      "state": "alerta",
+      "materiality": 75,
+      "impact_direction": "misto",
+      "impacted_tickers": [
+        "EMAE4",
+        "EMAE3"
+      ],
+      "impact_score": 61.07,
+      "priority_band": "alta_carteira",
+      "max_profile_weight": 0.0,
+      "macro_channel": "mercado_b3"
+    },
+    {
       "id": "37386ba27a063df7e266d96cc041c4d3035d0be01a66418026dda52ed4805886",
       "story_key": "ab964d467084fe077c200f10",
       "title": "CVM suspende registro de companhia aberta do BRB por obrigações em atraso há mais de 12 meses",
@@ -119,76 +192,10 @@
       "priority_band": "alta_carteira",
       "max_profile_weight": 0.0,
       "macro_channel": "nenhum"
-    },
-    {
-      "id": "7e5e9b4036b23733529aafe30049b8e09763b9ab2f2e1aad1a68ad5fdb86d67d",
-      "story_key": "2ac5647cb8799c5631d01739",
-      "title": "Fed deve elevar juros nos EUA sob pressão da inflação, limitando corte da Selic",
-      "source": "InfoMoney",
-      "published_at": "2026-12-09T05:00:00-03:00",
-      "state": "alerta",
-      "materiality": 70,
-      "impact_direction": "negativo",
-      "impacted_tickers": [],
-      "impact_score": 57.64,
-      "priority_band": "alta_carteira",
-      "max_profile_weight": 0.0,
-      "macro_channel": "juros_selic"
-    },
-    {
-      "id": "b8373049e98999be9d016f88497fadc908911010bbf43838b225945c1d8198e7",
-      "story_key": "6bece67ba695a4f2cf307df0",
-      "title": "BRB admite revisar contabilidade após CVM suspender registro de companhia aberta",
-      "source": "PAIPEE -",
-      "published_at": "2026-11-23T21:48:39-03:00",
-      "state": "alerta",
-      "materiality": 80,
-      "impact_direction": "negativo",
-      "impacted_tickers": [
-        "BSLI4",
-        "BSLI3"
-      ],
-      "impact_score": 56.85,
-      "priority_band": "alta_carteira",
-      "max_profile_weight": 0.0,
-      "macro_channel": "nenhum"
-    },
-    {
-      "id": "a9fde0276b3af96b23ebfd765fce1ffae4b3dd6f6e5473519b425c63c3a59d5b",
-      "story_key": "36295c15398ce57d4538f8b0",
-      "title": "BRB atribui à crise do Master atraso em balanços que levou à suspensão pela CVM",
-      "source": "O GLOBO",
-      "published_at": "2026-11-23T20:14:20-03:00",
-      "state": "alerta",
-      "materiality": 80,
-      "impact_direction": "negativo",
-      "impacted_tickers": [
-        "BSLI3",
-        "BSLI4"
-      ],
-      "impact_score": 56.85,
-      "priority_band": "alta_carteira",
-      "max_profile_weight": 0.0,
-      "macro_channel": "nenhum"
-    },
-    {
-      "id": "c1c5e497f2be9ed0b12cf1f60a4f7f5816e8ee31d2c1179ccc2d6b65b582eb21",
-      "story_key": "c7efef72232b42c366db0637",
-      "title": "Superquarta: Brasil e EUA decidem juros hoje; veja o impacto no seu bolso",
-      "source": "ISTOÉ Independente",
-      "published_at": "2026-12-09T10:52:39-03:00",
-      "state": "alerta",
-      "materiality": 70,
-      "impact_direction": "incerto",
-      "impacted_tickers": [],
-      "impact_score": 56.65,
-      "priority_band": "alta_carteira",
-      "max_profile_weight": 0.0,
-      "macro_channel": "juros_selic"
     }
   ],
   "forecast_vs_actual": {
-    "as_of": "2026-12-17",
+    "as_of": "2026-12-23",
     "coverage_summary": {
       "evaluated_profiles": 4,
       "main_profiles_evaluated": 3,
@@ -200,14 +207,14 @@
     },
     "profiles": {
       "arrojado": {
-        "through": "2026-12-17",
-        "sessions": 240,
-        "actual_return": -0.071083,
-        "predicted_p10": -0.028191,
-        "predicted_p50": 0.201248,
-        "predicted_p90": 0.46449,
-        "error_vs_p50_bps": -2723.3,
-        "excess_vs_cdi_bps": -2056.6,
+        "through": "2026-12-23",
+        "sessions": 243,
+        "actual_return": -0.071319,
+        "predicted_p10": -0.027643,
+        "predicted_p50": 0.204378,
+        "predicted_p90": 0.469933,
+        "error_vs_p50_bps": -2757.0,
+        "excess_vs_cdi_bps": -2082.1,
         "maximum_drawdown": -0.150424,
         "within_band": false,
         "band_position": "abaixo_p10",
@@ -215,14 +222,14 @@
         "in_late_band_group": false
       },
       "equilibrado": {
-        "through": "2026-12-17",
-        "sessions": 240,
-        "actual_return": -0.009893,
-        "predicted_p10": 0.01378,
-        "predicted_p50": 0.153876,
-        "predicted_p90": 0.306784,
-        "error_vs_p50_bps": -1637.7,
-        "excess_vs_cdi_bps": -1444.7,
+        "through": "2026-12-23",
+        "sessions": 243,
+        "actual_return": -0.009808,
+        "predicted_p10": 0.014817,
+        "predicted_p50": 0.155914,
+        "predicted_p90": 0.310077,
+        "error_vs_p50_bps": -1657.2,
+        "excess_vs_cdi_bps": -1467.0,
         "maximum_drawdown": -0.101336,
         "within_band": false,
         "band_position": "abaixo_p10",
@@ -230,14 +237,14 @@
         "in_late_band_group": false
       },
       "conservador": {
-        "through": "2026-12-17",
-        "sessions": 240,
-        "actual_return": 0.041665,
-        "predicted_p10": 0.045075,
-        "predicted_p50": 0.122078,
-        "predicted_p90": 0.20186,
-        "error_vs_p50_bps": -804.1,
-        "excess_vs_cdi_bps": -929.2,
+        "through": "2026-12-23",
+        "sessions": 243,
+        "actual_return": 0.043852,
+        "predicted_p10": 0.046055,
+        "predicted_p50": 0.123668,
+        "predicted_p90": 0.203373,
+        "error_vs_p50_bps": -798.2,
+        "excess_vs_cdi_bps": -930.4,
         "maximum_drawdown": -0.06812,
         "within_band": false,
         "band_position": "abaixo_p10",
@@ -245,14 +252,14 @@
         "in_late_band_group": false
       },
       "ultraconservador": {
-        "through": "2026-12-17",
-        "sessions": 240,
-        "actual_return": 0.123962,
-        "predicted_p10": 0.048721,
-        "predicted_p50": 0.102543,
-        "predicted_p90": 0.139112,
-        "error_vs_p50_bps": 214.2,
-        "excess_vs_cdi_bps": -106.2,
+        "through": "2026-12-23",
+        "sessions": 243,
+        "actual_return": 0.126255,
+        "predicted_p10": 0.049502,
+        "predicted_p50": 0.103954,
+        "predicted_p90": 0.140877,
+        "error_vs_p50_bps": 223.0,
+        "excess_vs_cdi_bps": -106.3,
         "maximum_drawdown": -0.00496,
         "within_band": true,
         "band_position": "dentro_da_faixa",
@@ -262,5 +269,5 @@
     }
   },
   "policy": "Relatório informativo para revisão humana; não altera pesos nem transmite ordens.",
-  "record_sha256": "5694de0e4dc60b57dd9a6513a62e74c6904e80d4bbe0af26fdf03736861883fb"
+  "record_sha256": "196e2707244467246b504742e1a823a94816be26296cd2bf22be43300254e8f0"
 }
