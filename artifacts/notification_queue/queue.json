@@ -2149,6 +2149,24 @@
       "previous_record_sha256": "d1b880245864d03a6b6af3c726cbbc63fdbf8d8a0c26ecae12ed32cf10d51c44",
       "state": "queued_dry_run",
       "record_sha256": "807799ead1183a00206f47f78823279aecd970b9eb2342e9ca2677ea7f2b5a0b"
+    },
+    {
+      "key": "radar:2027-01-01:128",
+      "template": "radar_revisao",
+      "category": "utilitaria",
+      "variables": {
+        "quantidade": "128",
+        "tickers": "B3SA3, BBAS3, BBSE3, BPAC11, BSLI3, BSLI4, CMIN3, COGN3, CURY3, CVCB3, DIRR3, EMAE3, EMAE4, EQTL3, ESPA3, ISAE3, JBSS3, KEPL3, MGEL4, PCAR3, PLPL3, PSSA3, RDOR3, SBSP3, SOMA3, TEGA3, TEND3, VALE3",
+        "data": "01/01/2027"
+      },
+      "preview": "Benevente · radar: 128 item(ns) sobre B3SA3, BBAS3, BBSE3, BPAC11, BSLI3, BSLI4, CMIN3, COGN3, CURY3, CVCB3, DIRR3, EMAE3, EMAE4, EQTL3, ESPA3, ISAE3, JBSS3, KEPL3, MGEL4, PCAR3, PLPL3, PSSA3, RDOR3, SBSP3, SOMA3, TEGA3, TEND3, VALE3 marcado(s) para revisão humana em 01/01/2027. O radar não altera pesos e não participa do sinal de proteção.",
+      "source": {
+        "file": "event_radar.json",
+        "sha256": "a7a93abb44404020c19ad385b86d670f999c8a456c582cc314e5a81a448d969d"
+      },
+      "previous_record_sha256": "807799ead1183a00206f47f78823279aecd970b9eb2342e9ca2677ea7f2b5a0b",
+      "state": "queued_dry_run",
+      "record_sha256": "f89b1273d6edf6f7fa921e38f7318fe65d6925e0eca006c5413537a8f6fc0d93"
     }
   ]
 }
